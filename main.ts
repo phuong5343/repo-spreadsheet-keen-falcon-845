@@ -5,7 +5,7 @@ const F=x=>isFinite(x)?x:E5,I=v=>v?.e;
 const R=/^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
 const N=v=>typeof v=='number'?v:v==null?0:I(v)?v:typeof v=='boolean'?+v:(m=R.exec(v))?+m[1]/(m[2]?100:1):E1;
 const T=v=>typeof v=='string'?v:v==null?'':I(v)?v:typeof v=='boolean'?v?'TRUE':'FALSE':''+(v?+v.toPrecision(15):0);
-const B=v=>typeof v=='boolean'?v:I(v)?v:v==null?false:typeof v=='number'?! !v:(m=v.toUpperCase())=='TRUE'?true:m=='FALSE'?false:E1;
+const B=v=>typeof v=='boolean'?v:I(v)?v:v==null?false:typeof v=='number'?!!v:(m=v.toUpperCase())=='TRUE'?true:m=='FALSE'?false:E1;
 const K=v=>v===+v?0:typeof v=='string'?1:2;
 const C=(a,b)=>{if(a===null)a=[0,'',!1][K(b)];if(b===null)b=[0,'',!1][K(a)];let x=K(a),y=K(b);if(x-y)return x<y?-1:1;if(x==1)a=a.toLowerCase(),b=b.toLowerCase();return(a>b)-(a<b)};
 const O2=s=>[s.charCodeAt(0)-64,+s.slice(1)];
